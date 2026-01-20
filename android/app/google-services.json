@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "854914753858",
+    "project_id": "loyalty-a4eea",
+    "storage_bucket": "loyalty-a4eea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:854914753858:android:32e3dcd0965cddac7294db",
+        "android_client_info": {
+          "package_name": "com.example.loyaltyapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrPow6QQTvgGQ4YAcY5k9fsNGKSy-gAF0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

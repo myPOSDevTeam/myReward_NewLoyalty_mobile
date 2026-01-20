@@ -1,0 +1,241 @@
+{
+  
+    "login": "Login",
+    "sign_up": "Sign Up",
+    
+    "otp_enter_code": "Enter the 6-digit code sent to your number",
+      "otp_verify": "Verify",
+      "otp_resend": "Resend OTP",
+      "otp_resending": "Resending...",
+      "otp_invalid": "Please enter a 6-digit OTP",
+      "otp_verified": "OTP verified successfully",
+      "otp_failed": "Invalid OTP. Please try again.",
+      "otp_resent": "OTP resent successfully",
+      "otp_resend_failed": "Failed to resend OTP",
+
+      
+        "signup_otp_title": "Enter the 6-digit code sent to {number}",
+        "signup_otp_invalid": "Please enter a valid 6-digit OTP.",
+        "signup_otp_verify": "Verify",
+        "signup_otp_success": "Signup verification successful",
+        "signup_otp_invalid_msg": "Invalid OTP",
+
+
+        
+          "signup_first_name": "First Name",
+          "signup_last_name": "Last Name",
+          "signup_dob": "Date of Birth",
+          "signup_phone": "Phone Number",
+          "signup_email": "Email",
+          "signup_nic": "NIC",
+          "signup_sign_up": "Sign Up",
+          "signup_fill_required": "Please fill all required fields.",
+          "signup_terms_continue": "By continuing, you agree to our ",
+          "signup_terms_title": "Terms of Service",
+          "signup_privacy_title": "Privacy Policy",
+          "signup_and": " and ",
+          "signup_powered_by": "Powered by",
+          "signup_terms_text": "Welcome to Loyalty Plus.\n\nBy accessing or using our loyalty application, you agree to the following Terms of Service:\n\n1. You must provide accurate information when registering an account.\n2. You are responsible for maintaining the confidentiality of your account.\n3. Points, rewards, or benefits offered in the app may change at any time without prior notice.\n4. Misuse of the app, including fraudulent activities, may result in suspension or termination of your account.\n5. We reserve the right to modify or update these terms at any time.\n6. Continued usage of the app after updates means you agree to the revised terms.",
+          "signup_privacy_text": "Your privacy is important to us. This Privacy Policy explains how Loyalty Plus collects, uses, and protects your information.\n\n1. We collect your phone number only for authentication and profile creation.\n2. We may store basic profile details such as your name, email, and loyalty points.\n3. We do NOT sell, rent, or share your personal information with third-party advertisers.\n4. Your data is securely stored and used only to improve your loyalty experience.\n5. You can request account deletion or data removal at any time through our support team.\n6. We may update this policy periodically, and changes will be reflected in the app.",
+        
+        
+      
+      
+    
+    "phone_title": "Phone Number",
+        "phone_hint": "Enter phone number",
+        "phone_invalid": "Please enter a valid phone number.",
+        "back": "< Back",
+        "terms_continue": "By Continuing, you agree to our ",
+        "terms_title": "Terms of Service",
+        "privacy_title": "Privacy Policy",
+        "and": " and ",
+        "powered_by": "Powered by",
+        "terms_text": "Welcome to Loyalty Plus.\n\nBy accessing or using our loyalty application, you agree to the following Terms of Service.",
+        "privacy_text": "Your privacy is important to us. This Privacy Policy explains how Loyalty Plus collects, uses, and protects your information.",
+      
+      
+
+    "my_qr_code": "My QR Code",
+    "present_at_outlet": "Present this at your outlet",
+    "user_data_not_available": "User data not available",
+    "user_id_not_available": "User ID not available",
+    "user_id_label": "User ID",
+    "how_to_use_qr": "How to use your QR code",
+    "show_qr_checkout": "Show your QR code at checkout",
+    "cashier_scan_qr": "Let the cashier scan your code when you purchase.",
+    "scan_collect_points": "Scan to collect points",
+    "earn_points": "Earn reward points for every transaction.",
+    "redeem_rewards": "Redeem rewards",
+    "use_points_rewards": "Use your collected points to unlock rewards.",
+
+
+    "settings": "Settings",
+    "settings_header": "SETTINGS",
+    "notifications": "Notifications",
+    "notifications_desc": "Enable or disable app notifications.",
+    "language": "Language",
+    "language_desc": "Select your preferred app language.",
+    "app_info": "APP INFO",
+    "about_us": "About Us",
+    "terms_conditions": "Terms & Conditions",
+    "privacy_policy": "Privacy Policy",
+    "about_us_content": "Welcome to our Loyalty & Rewards mobile application!\nOur mission is to deliver a seamless, user-friendly, and rewarding digital experience that allows customers to collect points, redeem rewards, and stay connected with personalized offers.\n\nWe are committed to:\n• Providing a fast and reliable digital experience\n• Ensuring transparency in how points are earned & redeemed\n• Continually improving the app with user feedback\n• Building a community that values loyalty and trust\n\nThank you for choosing our platform.\nWe are excited to serve you and grow with you!",
+    "terms_content": "By using this mobile application, you agree to the following terms:\n\n1. Eligibility\nUsers must register with accurate and up-to-date personal information. Any misuse of the service may result in account suspension.\n\n2. Points & Rewards\nPoints earned through the application have no cash value. The company reserves the right to modify earning rules, reward values, or limitations without prior notice.\n\n3. User Responsibilities\nYou agree not to use the app for fraud, unauthorized access, or any form of disruptive behavior.\n\n4. Modifications\nWe may update or revise these terms at any time. Continued use of the app indicates acceptance of updated terms.\n\n5. Limitation of Liability\nWe are not responsible for any loss, damage, or interruption caused by technical issues or misuse of the application.\n\nPlease review these terms regularly to stay updated.",
+    "privacy_content": "Your privacy and data security are extremely important to us.\nThis policy explains how your information is collected, used, and protected.\n\n1. Data We Collect\nWe may collect personal information such as your name, phone number, email address, and app usage statistics.\n\n2. How We Use Your Data\n• To create & manage user accounts\n• To track loyalty points & rewards\n• To improve app performance and customer support\n• To provide promotional updates (optional)\n\n3. Data Security\nWe use industry-standard security practices to protect your personal data.\n\n4. Sharing Information\nWe do NOT sell or share your data with third parties except when required.\n\n5. User Rights\nYou may request deletion, correction, or review of personal data at any time.\n\nBy using this app, you consent to this Privacy Policy.",
+    "version": "Version 1.0.0",
+    "tap_more_info": "Tap for more info",
+    "app_version": "App Version",
+    "version_desc": "This is the current development version of the application.\nMore features will be added soon.",
+
+  "accountInformation": "Account Information",
+  "profile": "PROFILE",
+  "personalInfo": "PERSONAL INFO",
+  "changeProfilePicture": "Change profile picture",
+  "fullName": "Full Name",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "userCode": "User Code",
+  "dateOfBirth": "Date of Birth",
+  "phoneNumber": "Phone Number",
+  "email": "Email",
+  "gender": "Gender",
+  "nic": "NIC",
+  "male": "Male",
+  "female": "Female",
+  "other": "Other",
+  "cancel": "Cancel",
+  "save": "Save",
+  "profileUpdated": "Profile updated successfully",
+  "noUserData": "No user data available",
+  "editField": "Edit {field}",
+  "enterField": "Enter {field}",
+  "errorLoadUser": "Failed to load user details: {error}",
+  "errorUpdateProfile": "Failed to update profile: {error}",
+  "months": [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ],
+
+
+  "store_locations": "Store Locations",
+  "error_load_locations": "Failed to load locations: {error}",
+  "cannot_make_call": "Cannot make a call",
+  "location_not_available": "Location coordinates not available",
+  "cannot_open_map": "Could not open map",
+  "unknown_location": "Unknown Location",
+  "no_address": "No address provided",
+  "no_phone": "No phone number",
+  "tel": "Tel",
+  "location": "Location",
+
+
+  "transaction_history": "Transaction History",
+  "no_transactions": "No transactions found",
+  "invoice": "Invoice",
+  "transaction": "Transaction",
+  "date": "Date",
+  "pts": "pts",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page",
+  "error_generic": "Error: {error}",
+
+
+  "membership_level": "Membership Level",
+  "silver": "Silver",
+  "gold": "Gold",
+  "platinum": "Platinum",
+  "silver_benefits": "Silver Benefits",
+  "gold_benefits": "Gold Benefits",
+  "platinum_benefits": "Platinum Benefits",
+  "birthday_treat": "Birthday Treat",
+  "silver_birthday_desc": "A 10% discount code for use during your birthday month.",
+  "gold_birthday_desc": "A 15% discount code or a free gift during your birthday month.",
+  "platinum_birthday_desc": "20% discount + a premium gift for your birthday.",
+  "earn_rate": "Earn Rate",
+  "earn_rate_desc": "Earn points at the standard earning rate on all purchases.",
+  "bonus_challenges": "Bonus Challenges",
+  "bonus_challenges_desc": "Unlock bonus point challenges for extra earning opportunities.",
+  "double_earn_rate": "Double Earning Rate",
+  "double_earn_rate_desc": "Earn points at double the standard rate on all purchases.",
+  "support": "Support",
+  "support_desc": "Standard email support (72-hour response time).",
+  "priority_support": "Priority Support",
+  "priority_support_desc": "24-hour priority email support.",
+  "premium_support": "Premium Support",
+  "premium_support_desc": "Dedicated account manager with phone & email access.",
+
+
+  
+  "general": "GENERAL",
+  "account_info": "Account Information",
+  "my_qr": "My QR Code",
+  "transactions": "Transaction History",
+  "logout": "Logout",
+  "logout_success": "Logged out successfully.",
+  "points_redeemed": "Points redeemed successfully!",
+  "redeem_failed": "Failed to redeem points",
+
+
+  
+  "daily_checkin_title": "Daily check-in Progress",
+  "daily_checkin_desc": "You will get extra points in the seventh time you check in each week.",
+  "total_points": "Total Points",
+  "done": "Done",
+  "day": "Day",
+  
+  
+  
+  "access_your": "Access Your",
+  "evoucher_portal": "E-VOUCHER\nPORTAL",
+  "open": "Open",
+  
+  
+  
+  "good_morning": "Good Morning",
+  "good_afternoon": "Good Afternoon",
+  "good_evening": "Good Evening",
+  "good_night": "Good Night",
+  "guest": "Guest",
+  "membership": "Membership",
+  "points": "Points",
+  
+  
+  
+    "redeem_points": "Redeem points",
+    "points_label": "Points",
+    "complete_missions": "Complete {total} missions to reach next level",
+    "completed_missions": "You've completed {count} missions",
+  
+    
+      "home_offers": "Offers",
+      "home_missions": "Missions",
+      "home_stores": "Stores",
+      "home_transactions": "Transactions",
+
+
+     
+          "home": "Home",
+          "arrivals": "Arrivals",
+          "rewards": "Rewards",
+          "n_profile": "Profile",
+        
+
+          
+      
+    
+          
+            "categories": "Categories",
+            "popularity": "Popularity",
+            "latest_newest": "Latest / Newest",
+            "price_low_high": "Price: Low to High",
+            "price_high_low": "Price: High to Low",
+            "price_range": "Price Range",
+            "discount_offers": "Discount & Offers",
+            "customer_ratings": "Customer Ratings",
+            "no_categories_found": "No categories found",
+            "error": "Error"
+          
+          
+}
