@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:loyaltyapp/models/membership_model.dart';
+import '../widgets/membership_tier_card.dart';
+import '../l10n/app_localizations.dart';
+
+class MembershipDetailsScreen extends StatefulWidget {
+  // final int points;
+   final MembershipData membershipData;
+
+  const MembershipDetailsScreen({super.key, required this.membershipData});
+
+  @override
+  State<MembershipDetailsScreen> createState() =>
+      _MembershipDetailsScreenState();
+}
+
+class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  final List<Color> _tabColors = [
+    Colors.grey,
+    Colors.amber,
+    Color(0xFFE5E4E2),
+  ];
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _tabController = TabController(length: 3, vsync: this);
+  //   _tabController.addListener(() {
+  //     setState(() {});
+  //   });
+  // }
+  
+
+  @override
+void initState() {
+  super.initState();
+
+  _tabController = TabController(length: 3, vsync: this);
+
+  // Auto select tab based on current points
+  final points = widget.membershipData.currentPoints;
+  final nextGroup = widget.membershipData.nextLoyaltyGroup;
+
+  if (nextGroup.toLowerCase() == "gold") {
+    _tabController.index = 0; // still Silver
+  } else if (nextGroup.toLowerCase() == "platinum") {
+    _tabController.index = 1; // Gold
+  } else if (nextGroup.toLowerCase() == "na") {
+    _tabController.index = 2; // Platinum
+  }
+
+  _tabController.addListener(() {
+    setState(() {});
+  });
+}
+
+
+  Widget _buildTierCard(AppLocalizations t) {
+    final points = widget.membershipData.currentPoints.toInt();
+
+    switch (_tabController.index) {
+      case 0:
+        return MembershipTierCard(
+          tierName: t.t("silver"),
+          points: points,
+          completedMissions: 2,
+          totalMissions: 8,
+          backgroundImage: "assets/membership_silver.png",
+        );
+      case 1:
+        return MembershipTierCard(
+          tierName: t.t("gold"),
+          points: points,
+          completedMissions: 4,
+          totalMissions: 8,
+          backgroundImage: "assets/membership_gold.png",
+        );
+      case 2:
+        return MembershipTierCard(
+          tierName: t.t("platinum"),
+          points: points,
+          completedMissions: 6,
+          totalMissions: 8,
+          backgroundImage: "assets/membership_platinum.png",
+        );
+      default:
+        return const SizedBox();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final activeColor = _tabColors[_tabController.index];
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: const Color(0xFFF1EFEC),
+        iconTheme: const IconThemeData(color: Colors.black),
+        title: Text(
+          t.t("membership_level"),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        centerTitle: true,
+      ),
+      body: Column(
+        children: [
+          _buildTierCard(t),
+
+          TabBar(
+            controller: _tabController,
+            indicatorColor: activeColor,
+            labelColor: activeColor,
+            unselectedLabelColor: Colors.grey,
+            tabs: [
+              Tab(text: t.t("silver")),
+              Tab(text: t.t("gold")),
+              Tab(text: t.t("platinum")),
+            ],
+          ),
+
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                _buildBenefitsList(t.t("silver_benefits"), [
+                  {"title": t.t("birthday_treat"), "desc": t.t("silver_birthday_desc")},
+                  {"title": t.t("earn_rate"), "desc": t.t("earn_rate_desc")},
+                  {"title": t.t("support"), "desc": t.t("support_desc")}
+                ], _tabColors[0]),
+
+                _buildBenefitsList(t.t("gold_benefits"), [
+                  {"title": t.t("birthday_treat"), "desc": t.t("gold_birthday_desc")},
+                  {"title": t.t("bonus_challenges"), "desc": t.t("bonus_challenges_desc")},
+                  {"title": t.t("priority_support"), "desc": t.t("priority_support_desc")}
+                ], _tabColors[1]),
+
+                _buildBenefitsList(t.t("platinum_benefits"), [
+                  {"title": t.t("birthday_treat"), "desc": t.t("platinum_birthday_desc")},
+                  {"title": t.t("double_earn_rate"), "desc": t.t("double_earn_rate_desc")},
+                  {"title": t.t("premium_support"), "desc": t.t("premium_support_desc")}
+                ], _tabColors[2]),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBenefitsList(
+      String title, List<Map<String, String>> benefits, Color color) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: ListView.separated(
+        itemCount: benefits.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 20),
+        itemBuilder: (context, index) {
+          final benefit = benefits[index];
+          return ListTile(
+            leading: Icon(Icons.card_giftcard, color: color),
+            title: Text(benefit["title"]!, style: const TextStyle(fontWeight: FontWeight.w600)),
+            subtitle: Text(benefit["desc"]!),
+          );
+        },
+      ),
+    );
+  }
+}
