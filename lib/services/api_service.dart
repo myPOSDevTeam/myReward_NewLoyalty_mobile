@@ -111,7 +111,9 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 enum ApiMethod { GET, POST, PUT, DELETE }
 
 class ApiService {
-  static String baseURL = 'https://myrewards-new.24x7retail.store/api/v1/';
+  // static String baseURL = 'https://myrewards-new.24x7retail.store/api/v1/';
+  static String baseURL =
+      'https://nakesha-fabaceous-marquerite.ngrok-free.dev/api/v1/';
   // 'http://192.168.11.240:7521/api/v1/';
 
   static String bearerToken = '';
@@ -139,7 +141,7 @@ class ApiService {
     bool authorized = true,
     bool errorToast = true,
     bool successToast = false,
-    int successCode = 200,
+    int successCode = 200,  Map<String, dynamic>? body,
   }) async {
     try {
       final Dio dio = _dio;

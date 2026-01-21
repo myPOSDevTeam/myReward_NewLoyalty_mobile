@@ -61,7 +61,8 @@ class UserProfile {
     title = json['title'];
     firstName = json['firstName'];
     lastName = json['lastName'];
-    fullName = json['fullName'];
+    // fullName = json['fullName'];
+    fullName = '${json['firstName'] ?? ''} ${json['lastName'] ?? ''}'.trim();
     loyaltyGroup = json['loyaltyGroup'];
     group = json['group'];
     nic = json['nic'];

@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:loyaltyapp/controllers/device_register_controller.dart';
+import 'package:loyaltyapp/models/device_register_model.dart';
 import 'package:loyaltyapp/screens/chat_screen.dart';
 import 'package:loyaltyapp/widgets/chat_bubble.dart';
 import 'package:loyaltyapp/widgets/evoucher_portal.dart';
@@ -44,18 +48,53 @@ class _HomePageState extends State<HomePage> {
     print('FCM permission: ${settings.authorizationStatus}');
   }
 
+  // Future<void> _getFCMToken() async {
+  //   String? token = await FirebaseMessaging.instance.getToken();
+  //   print("❤️❤️❤️FCM Token❤️❤️❤️: $token");
+  // }
+
   Future<void> _getFCMToken() async {
     String? token = await FirebaseMessaging.instance.getToken();
+
     print("❤️❤️❤️FCM Token❤️❤️❤️: $token");
+
+    if (token != null) {
+      // Save or send token to server
+      await _registerDevice(token);
+    }
   }
 
-  _register() {
-    final data = {
-      'device_id': 'your_device_id',
-      'device_type': 'android', // or 'ios'
-      'device_name': 'your_device_name',
-    };
+Future<void> _registerDevice(String token) async {
+  try {
+    final deviceModel = DeviceRegisterModel(
+      fcmToken: token,
+      deviceType: Platform.isAndroid ? "Android" : "iOS",
+      deviceModel:
+          "${Platform.operatingSystem} ${Platform.operatingSystemVersion}",
+      appVersion: "1.0.0",
+    );
+
+    DeviceRegisterResult result =
+        await DeviceController.registerDevice(deviceModel);
+
+    if (result.success == true) {
+      print(result.message); // FCM Token updated successfully.
+    } else {
+      print("Device registration failed: ${result.message}");
+    }
+  } catch (e) {
+    print("Failed to register device: $e");
   }
+}
+
+
+  // _register() {
+  //   final data = {
+  //     'device_id': 'your_device_id',
+  //     'device_type': 'android', // or 'ios'
+  //     'device_name': 'your_device_name',
+  //   };
+  // }
 
   Future<void> _checkAndRequestPermission(
       Permission permission, String permissionName) async {
@@ -99,7 +138,6 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
-  
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +151,9 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                 MembershipBanner(points: null,),
+                MembershipBanner(
+                  points: null,
+                ),
 
                 SizedBox(height: 20),
 

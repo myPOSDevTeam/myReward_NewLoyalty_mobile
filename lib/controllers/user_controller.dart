@@ -70,9 +70,9 @@ class UserController {
     final res = await ApiService.call(
       // "auth/user",
       // headers: {"Authorization": "Bearer $token"},
-        'auth/user',
-  ApiMethod.GET,
-  authorized: true,
+      'auth/user',
+      ApiMethod.GET,
+      authorized: true,
     );
 
     if (res?.statusCode == 200) {
@@ -137,57 +137,58 @@ class UserController {
   //   }
   // }
 
-
   Future<bool> updateUserDetails(UserProfile user) async {
-  // Ensure token exists
-  if (ApiService.bearerToken.isEmpty) {
-    ApiService.bearerToken =
-        Common.bearerToken ?? await SecureStorageService.getToken() ?? '';
-  }
+    // Ensure token exists
+    if (ApiService.bearerToken.isEmpty) {
+      ApiService.bearerToken =
+          Common.bearerToken ?? await SecureStorageService.getToken() ?? '';
+    }
 
-  if (ApiService.bearerToken.isEmpty) {
-    throw Exception("User not logged in");
-  }
+    if (ApiService.bearerToken.isEmpty) {
+      throw Exception("User not logged in");
+    }
 
-  final Map<String, dynamic> body = {
-    "code": user.code ?? "",
-    "title": user.title ?? "",
-    "firstName": user.firstName ?? "",
-    "lastName": user.lastName ?? "",
-    "fullName": user.fullName ?? "",
-    "loyaltyGroup": user.loyaltyGroup ?? "",
-    "group": user.group ?? "",
-    "nic": user.nic ?? "",
-    "gender": user.gender ?? "",
-    "dob": user.dob?.toIso8601String().split('T').first ?? "",
-    "status": user.status == 'True' ? '1' : '0',
-    "mobile1": user.mobile1 ?? "",
-    "phone1": user.phone1 ?? "",
-    "email": user.email ?? "",
-  };
+    final Map<String, dynamic> body = {
+      "code": user.code ?? "",
+      "title": user.title ?? "",
+      "firstName": user.firstName ?? "",
+      "lastName": user.lastName ?? "",
+      // "fullName": user.fullName ?? "",
+      "fullName": "",
+      //"${user.firstName ?? ''} ${user.lastName ?? ''}".trim(),
+      "loyaltyGroup": user.loyaltyGroup ?? "",
+      "group": user.group ?? "",
+      "nic": user.nic ?? "",
+      "gender": user.gender ?? "",
+      "dob": user.dob?.toIso8601String().split('T').first ?? "",
+      "status": true,
+      //user.status == 'True' ? '1' : '0',
+      "mobile1": user.mobile1 ?? "",
+      "phone1": user.phone1 ?? "",
+      "email": user.email ?? "",
+    };
 
-  print("Updating user details: $body");
+    print("Updating user details: $body");
 
-  final response = await ApiService.call(
-    "Customer",
-    ApiMethod.POST,
-    data: body,
-    authorized: true,
-    successCode: 200,
-    errorToast: true,
-  );
-
-  if (response == null) {
-    throw Exception("No response from server");
-  }
-
-  if (response.statusCode == 200 && response.data?['success'] == true) {
-    return true;
-  } else {
-    throw Exception(
-      response.data?['message'] ?? "Failed to update user",
+    final response = await ApiService.call(
+      "Customer",
+      ApiMethod.POST,
+      data: body,
+      authorized: true,
+      successCode: 200,
+      errorToast: true,
     );
-  }
-}
 
+    if (response == null) {
+      throw Exception("No response from server");
+    }
+
+    if (response.statusCode == 200 && response.data?['success'] == true) {
+      return true;
+    } else {
+      throw Exception(
+        response.data?['message'] ?? "Failed to update user",
+      );
+    }
+  }
 }

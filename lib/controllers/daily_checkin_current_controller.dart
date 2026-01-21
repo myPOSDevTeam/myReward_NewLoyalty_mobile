@@ -68,6 +68,26 @@ class DailyStreakController {
     return int.tryParse(data.totalAttempt) ?? 0;
   }
 
+
+  int getUnlockedDayIndex(String lastDate, int totalAttempt) {
+    final last = DateTime.parse(lastDate);
+    final now = DateTime.now();
+
+    final lastDay = DateTime(last.year, last.month, last.day);
+    final today = DateTime(now.year, now.month, now.day);
+
+    final diffDays = today.difference(lastDay).inDays;
+
+    // ❌ Already claimed today → all locked
+    if (diffDays == 0) return -1;
+
+    // ❌ Missed a day → RESET streak
+    if (diffDays > 1) return 0;
+
+    // ✅ Claimed yesterday → unlock next streak day
+    return totalAttempt % 7;
+  }
+  
   // Total points earned
   int getTotalPoints(DailyStreakData data) {
     return int.tryParse(data.totalPoints) ?? 0;

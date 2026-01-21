@@ -27,6 +27,29 @@ class _ProfilePageState extends State<ProfilePage> {
     _loadProfileData();
   }
 
+  // Future<void> _loadProfileData() async {
+  //   final dayController = DailyCheckInController();
+  //   final streakController = DailyStreakController();
+
+  //   final dayRes = await dayController.getDailyCheckInPoints();
+  //   final streakRes = await streakController.getDailyStreak();
+
+  //   if (!mounted) return;
+
+  //   if (dayRes?.data != null) {
+  //     setState(() {
+  //       dailyPoints = dayRes!.data!;
+  //     });
+  //   }
+
+  //   if (streakRes?.data != null) {
+  //     setState(() {
+  //       currentDay = streakController.getStreakCount(streakRes!.data!);
+  //       totalPoints = streakController.getTotalPoints(streakRes!.data!);
+  //     });
+  //   }
+  // }
+
   Future<void> _loadProfileData() async {
     final dayController = DailyCheckInController();
     final streakController = DailyStreakController();
@@ -43,52 +66,140 @@ class _ProfilePageState extends State<ProfilePage> {
     }
 
     if (streakRes?.data != null) {
+      final data = streakRes!.data!;
+      final attempts = int.tryParse(data.totalAttempt) ?? 0;
+
       setState(() {
-        currentDay = streakController.getStreakCount(streakRes!.data!);
-        totalPoints = streakController.getTotalPoints(streakRes!.data!);
+        totalPoints = streakController.getTotalPoints(data);
+        currentDay =
+            streakController.getUnlockedDayIndex(data.lastDate, attempts);
       });
     }
   }
 
+  // Future<void> _handleDayTap(int dayIndex) async {
+  //   final t = AppLocalizations.of(context);
+
+  //   if (dayIndex != currentDay || isLoading) return;
+
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+
+  //   final points = dayIndex < dailyPoints.length
+  //       ? dailyPoints[dayIndex].dayDisplayPoint.toString()
+  //       : "0";
+
+  //   final saveController = SaveDailyStreakController();
+  //   final result = await saveController.saveDailyStreak(points);
+
+  //   if (!mounted) return;
+
+  //   if (result?.success == true) {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(t.t("points_redeemed")),
+  //         backgroundColor: Colors.green,
+  //       ),
+  //     );
+
+  //     await _loadProfileData();
+  //   } else {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       SnackBar(
+  //         content: Text(result?.message ?? t.t("redeem_failed")),
+  //         backgroundColor: Colors.red,
+  //       ),
+  //     );
+  //   }
+
+  //   setState(() {
+  //     isLoading = false;
+  //   });
+  // }
+
+  //last change
+
+//     Future<void> _handleDayTap(int dayIndex) async {
+//   if (isLoading) return;
+
+//   // ❌ Already claimed today
+//   if (currentDay == -1) {
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       const SnackBar(
+//         content: Text("You have already claimed today."),
+//         backgroundColor: Colors.red,
+//       ),
+//     );
+//     return;
+//   }
+
+//   // ❌ Clicking wrong day (including previous day)
+//   if (dayIndex != currentDay) {
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       const SnackBar(
+//         content: Text("You can only claim today's unlocked reward."),
+//         backgroundColor: Colors.red,
+//       ),
+//     );
+//     return;
+//   }
+
+//   setState(() => isLoading = true);
+
+//   final points = dailyPoints[dayIndex].dayDisplayPoint.toString();
+//   final result =
+//       await SaveDailyStreakController().saveDailyStreak(points);
+
+//   if (!mounted) return;
+
+//   if (result?.success == true) {
+//     ScaffoldMessenger.of(context).showSnackBar(
+//       const SnackBar(
+//         content: Text("Points redeemed successfully!"),
+//         backgroundColor: Colors.green,
+//       ),
+//     );
+
+//     await _loadProfileData(); // 🔄 refresh unlock state
+//   }
+
+//   setState(() => isLoading = false);
+// }
+
   Future<void> _handleDayTap(int dayIndex) async {
-    final t = AppLocalizations.of(context);
+    if (isLoading) return;
 
-    if (dayIndex != currentDay || isLoading) return;
+    // ❌ Not today's unlocked day
+    if (dayIndex != currentDay) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("You can only claim today's reward."),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
 
-    setState(() {
-      isLoading = true;
-    });
+    setState(() => isLoading = true);
 
-    final points = dayIndex < dailyPoints.length
-        ? dailyPoints[dayIndex].dayDisplayPoint.toString()
-        : "0";
-
-    final saveController = SaveDailyStreakController();
-    final result = await saveController.saveDailyStreak(points);
+    final points = dailyPoints[dayIndex].dayDisplayPoint.toString();
+    final result = await SaveDailyStreakController().saveDailyStreak(points);
 
     if (!mounted) return;
 
     if (result?.success == true) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(t.t("points_redeemed")),
+        const SnackBar(
+          content: Text("Points redeemed successfully!"),
           backgroundColor: Colors.green,
         ),
       );
 
-      await _loadProfileData();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result?.message ?? t.t("redeem_failed")),
-          backgroundColor: Colors.red,
-        ),
-      );
+      await _loadProfileData(); // 🔄 backend decides next unlocked day
     }
 
-    setState(() {
-      isLoading = false;
-    });
+    setState(() => isLoading = false);
   }
 
   Widget _buildMenuItem(
