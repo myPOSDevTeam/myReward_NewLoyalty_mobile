@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/services.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../controllers/auth_controller.dart';
 import '../login_screens/login_signup_screen.dart';
@@ -122,12 +124,12 @@ Your privacy is important to us. This Privacy Policy explains how Loyalty Plus c
       backgroundColor: Colors.white,
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
+        decoration:  BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
             colors: [
-              Color(0xFFB388FF),
+            Common.isThemeApplied ? AppColors.redPrimary : Color(0xFFB388FF),
               Color(0xFFF7F4F7),
             ],
           ),
@@ -254,10 +256,11 @@ Your privacy is important to us. This Privacy Policy explains how Loyalty Plus c
                                       ? null
                                       : _validateAndProceed,
                                   style: ElevatedButton.styleFrom(
+                                    
                                     backgroundColor:
-                                        const Color(0xFF7A4DFF),
+                                        Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF),
                                     disabledBackgroundColor:
-                                        const Color(0xFF7A4DFF),
+                                        Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF),
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 15),
                                     shape: RoundedRectangleBorder(

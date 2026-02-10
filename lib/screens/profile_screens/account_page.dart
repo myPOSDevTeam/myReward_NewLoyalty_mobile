@@ -1,8 +1,10 @@
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:loyaltyapp/controllers/user_controller.dart';
 import 'package:loyaltyapp/l10n/app_localizations.dart';
 import 'package:loyaltyapp/models/user_models.dart';
+import 'package:image_picker/image_picker.dart';
 
 // class AccountPage extends StatefulWidget {
 //   const AccountPage({super.key});
@@ -177,7 +179,6 @@ import 'package:loyaltyapp/models/user_models.dart';
 //   return months[month - 1];
 // }
 
-
 //   @override
 //   Widget build(BuildContext context) {
 //     if (isLoading) {
@@ -347,8 +348,6 @@ import 'package:loyaltyapp/models/user_models.dart';
 //   }
 // }
 
-
-
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key});
 
@@ -360,6 +359,10 @@ class _AccountPageState extends State<AccountPage> {
   UserProfile? user;
   bool isLoading = true;
   bool hasChanges = false;
+
+  final ImagePicker _picker = ImagePicker();
+
+  String imageUrl = "";
 
   @override
   void initState() {
@@ -510,6 +513,48 @@ class _AccountPageState extends State<AccountPage> {
     return months[month - 1];
   }
 
+  Future<void> _pickImageFromGallery() async {
+    final pickedFile =
+        await _picker.pickImage(source: ImageSource.gallery, imageQuality: 50);
+    if (pickedFile != null) {
+      final res = await UserController().uploadProfilePicture(
+        imagePath: pickedFile.path,
+        customerCode: user?.code,
+      );
+
+      if (res != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: Colors.green,
+            content: Text(
+              "Profile picture updated successfully",
+              // AppLocalizations.of(context).t("profilePictureUpdated"),
+            ),
+          ),
+        );
+
+        setState(() {
+          imageUrl = res.url;
+        });
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: Colors.red,
+            content: Text(
+              "Failed to update profile picture",
+              // AppLocalizations.of(context).t("errorUpdateProfilePicture"),
+            ),
+          ),
+        );
+      }
+
+      // setState(() {
+      //   // _image = File(pickedFile.path);
+      //   // Common.imagePath = pickedFile.path;
+      // });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
@@ -556,33 +601,34 @@ class _AccountPageState extends State<AccountPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle(
-                AppLocalizations.of(context).t("profile")),
-
+            _buildSectionTitle(AppLocalizations.of(context).t("profile")),
             Center(
               child: Column(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 40,
-                    backgroundImage: AssetImage("assets/profile.jpg"),
+                    backgroundImage:
+                        // imageUrl.isNotEmpty || imageUrl != null
+                        //     ? (imageUrl) as ImageProvider
+                        //     :
+                        AssetImage("assets/profile.jpg"),
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      _pickImageFromGallery();
+                    },
                     child: Text(
-                      AppLocalizations.of(context)
-                          .t("changeProfilePicture"),
+                      AppLocalizations.of(context).t("changeProfilePicture"),
                     ),
                   ),
                 ],
               ),
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("fullName"),
               user!.fullName ?? "-",
               editable: false,
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("firstName"),
               user!.firstName ?? "-",
@@ -594,7 +640,6 @@ class _AccountPageState extends State<AccountPage> {
                 );
               },
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("lastName"),
               user!.lastName ?? "-",
@@ -606,15 +651,11 @@ class _AccountPageState extends State<AccountPage> {
                 );
               },
             ),
-
-            _buildSectionTitle(
-                AppLocalizations.of(context).t("personalInfo")),
-
+            _buildSectionTitle(AppLocalizations.of(context).t("personalInfo")),
             ListTile(
               title: Text(AppLocalizations.of(context).t("userCode")),
               trailing: Text(user!.code ?? "-"),
             ),
-
             ListTile(
               title: Text(AppLocalizations.of(context).t("dateOfBirth")),
               trailing: Text(
@@ -623,13 +664,11 @@ class _AccountPageState extends State<AccountPage> {
                     : "-",
               ),
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("phoneNumber"),
               user!.mobile1 ?? "-",
               editable: false,
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("email"),
               user!.email ?? "-",
@@ -641,13 +680,11 @@ class _AccountPageState extends State<AccountPage> {
                 );
               },
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("gender"),
               user!.gender ?? "-",
               onTap: _selectGender,
             ),
-
             _buildEditableRow(
               AppLocalizations.of(context).t("nic"),
               user!.nic ?? "-",
@@ -686,8 +723,7 @@ class _AccountPageState extends State<AccountPage> {
         children: [
           Text(value.isNotEmpty ? value : "-"),
           if (editable)
-            const Icon(Icons.arrow_forward_ios,
-                size: 16, color: Colors.grey),
+            const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
         ],
       ),
       onTap: editable ? onTap : null,

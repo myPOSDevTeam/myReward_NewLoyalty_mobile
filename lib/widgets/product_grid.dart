@@ -74,7 +74,7 @@ class _ProductGridState extends State<ProductGrid> {
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemCount: products.length,
+        itemCount: 6,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           mainAxisSpacing: 12,
@@ -94,7 +94,7 @@ class _ProductGridState extends State<ProductGrid> {
                   borderRadius:
                       const BorderRadius.vertical(top: Radius.circular(16)),
                   child: Image.asset(
-                    "assets/products/default.jpg", // Replace later with API image if available
+                    "assets/products/shirts.jpg", // Replace later with API image if available
                     height: 120,
                     width: double.infinity,
                     fit: BoxFit.cover,

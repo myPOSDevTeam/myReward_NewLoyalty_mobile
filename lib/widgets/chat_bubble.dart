@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 
 class AnimatedChatBubble extends StatefulWidget {
   final VoidCallback onTap;
@@ -50,12 +52,12 @@ class _AnimatedChatBubbleState extends State<AnimatedChatBubble>
           height: 58,
           width: 58,
           decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 146, 68, 255),
+            color: Common.isThemeApplied ? AppColors.redPrimary : const Color.fromARGB(255, 146, 68, 255),
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
                 blurRadius: 12,
-                color: const Color.fromARGB(255, 158, 68, 255).withOpacity(0.4),
+                color: Common.isThemeApplied ? AppColors.redPrimary.withOpacity(0.4) : const Color.fromARGB(255, 158, 68, 255).withOpacity(0.4),
                 spreadRadius: 2,
               )
             ],

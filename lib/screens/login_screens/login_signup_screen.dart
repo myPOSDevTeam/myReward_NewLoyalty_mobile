@@ -1,5 +1,7 @@
 import 'package:loyaltyapp/screens/login_screens/phone_login_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import 'signup_screen.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -31,7 +33,7 @@ class LoginSignupScreen extends StatelessWidget {
                 // Login Button
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF7A4DFF),
+                    backgroundColor:Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF),
                     minimumSize: const Size(double.infinity, 50),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -57,7 +59,7 @@ class LoginSignupScreen extends StatelessWidget {
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 50),
-                    side: const BorderSide(color: Color(0xFF7A4DFF)),
+                    // side: const BorderSide(color: Color(0xFF7A4DFF)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

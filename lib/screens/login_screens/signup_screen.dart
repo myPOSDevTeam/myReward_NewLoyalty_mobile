@@ -5,6 +5,8 @@ import 'package:loyaltyapp/screens/login_screens/signup_otp_verification.dart';
 import 'package:flutter/material.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/services.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -125,12 +127,12 @@ Your privacy is important to us. This Privacy Policy explains how Loyalty Plus c
       backgroundColor: Colors.white,
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
             colors: [
-              Color(0xFFB388FF),
+              Common.isThemeApplied ? AppColors.redPrimary : Color(0xFFB388FF),
               Color(0xFFF7F4F7),
             ],
           ),
@@ -297,7 +299,8 @@ Your privacy is important to us. This Privacy Policy explains how Loyalty Plus c
                           width: double.infinity,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF7A4DFF),
+                              
+                              backgroundColor: Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF),
                               padding: const EdgeInsets.symmetric(vertical: 15),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),

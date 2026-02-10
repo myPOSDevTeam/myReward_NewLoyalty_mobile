@@ -6,10 +6,10 @@ class MissionCard extends StatefulWidget {
   final String reward;
   final Color backgroundColor;
 
-
-  final bool showProgress; 
+  final bool showProgress;
   final int progress;
   final int total;
+  final VoidCallback? onViewMission;
 
   const MissionCard({
     super.key,
@@ -17,9 +17,10 @@ class MissionCard extends StatefulWidget {
     required this.description,
     required this.reward,
     required this.backgroundColor,
-    this.showProgress = false, 
+    this.showProgress = false,
     this.progress = 0,
     this.total = 0,
+    this.onViewMission,
   });
 
   @override
@@ -74,7 +75,7 @@ class _MissionCardState extends State<MissionCard> {
           ),
           const SizedBox(height: 8),
 
-          // Either show ProgressBar (HomePage) 
+          // Either show ProgressBar (HomePage)
           //or Join Button (RewardsScreen)
           if (widget.showProgress) ...[
             LinearProgressIndicator(
@@ -123,11 +124,15 @@ class _MissionCardState extends State<MissionCard> {
                         ),
                       ),
                       onPressed: () {
-                        setState(() {
-                          _joined = true;
-                        });
+                        if (widget.onViewMission != null) {
+                          widget.onViewMission?.call();
+                        }
+
+                        // setState(() {
+                        //   _joined = true;
+                        // });
                       },
-                      child: const Text("Join Mission"),
+                      child: const Text("View Mission"),
                     ),
             ),
           ],

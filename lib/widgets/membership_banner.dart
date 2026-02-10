@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:loyaltyapp/controllers/membership_controller.dart';
 import 'package:loyaltyapp/models/membership_model.dart';
+import 'package:loyaltyapp/models/rewards_category.dart';
 import '../screens/membership_details_screen.dart';
 import '../controllers/user_controller.dart';
 import '../models/points_model.dart';
@@ -331,6 +332,8 @@ class _MembershipBannerState extends State<MembershipBanner> {
       setState(() => _isLoading = false);
     }
   }
+
+ 
 
   String get _membership =>
       widget.membership.isNotEmpty ? widget.membership : _tiers[_currentIndex];

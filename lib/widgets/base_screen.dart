@@ -1,3 +1,5 @@
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import 'package:loyaltyapp/widgets/custom_app_bar.dart';
 import 'package:loyaltyapp/screens/profile_screens/myqr_page.dart';
 import 'package:flutter/material.dart';
@@ -46,16 +48,29 @@ class BaseScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(),
-      body: body,
+      body: Container(
+
+             decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/background.png"), // 🔴 your image
+          fit: BoxFit.cover,
+        ),
+      ),
+        
+        
+        child: body),
       bottomNavigationBar: CustomBottomNav(
         currentIndex: currentIndex,
         onTap: (i) => _navigate(context, i),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: kPurple,
+        backgroundColor:Common.isThemeApplied ? AppColors.redPrimary : kPurple,
         shape: const CircleBorder(),
         onPressed: () => _openMyQRPage(context),
-        child: const Icon(Icons.qr_code, color: Colors.white),
+        child:  Icon(
+          Icons.qr_code, color:
+           Colors.white,
+          ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );

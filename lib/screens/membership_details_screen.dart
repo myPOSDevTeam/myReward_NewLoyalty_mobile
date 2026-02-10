@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:loyaltyapp/controllers/membership_controller.dart';
 import 'package:loyaltyapp/models/membership_model.dart';
+import 'package:loyaltyapp/models/rewards_category.dart';
 import '../widgets/membership_tier_card.dart';
 import '../l10n/app_localizations.dart';
 
@@ -33,7 +35,6 @@ import '../l10n/app_localizations.dart';
 //   //     setState(() {});
 //   //   });
 //   // }
-  
 
 //   @override
 // void initState() {
@@ -57,7 +58,6 @@ import '../l10n/app_localizations.dart';
 //     setState(() {});
 //   });
 // }
-
 
 //   Widget _buildTierCard(AppLocalizations t) {
 //     final points = widget.membershipData.currentPoints.toInt();
@@ -174,7 +174,6 @@ import '../l10n/app_localizations.dart';
 //   }
 // }
 
-
 class MembershipDetailsScreen extends StatefulWidget {
   final MembershipData membershipData;
 
@@ -188,6 +187,7 @@ class MembershipDetailsScreen extends StatefulWidget {
 class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  RewardResponse? _rewardsCategories;
 
   final List<Color> _tabColors = [
     Colors.grey,
@@ -211,18 +211,32 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
 
     // Set current tab based on API data
     _tabController.index = _getUserTierIndex();
+    _loadRewardsCategories();
 
     _tabController.addListener(() {
       setState(() {});
     });
   }
 
+  Future<void> _loadRewardsCategories() async {
+    final rewardsCategories =
+        await MembershipController().fetchRewardsCategories();
+
+    setState(() {
+      _rewardsCategories = rewardsCategories;
+    });
+  }
+
   Widget _buildTierCard(AppLocalizations t) {
     final points = widget.membershipData.currentPoints.toInt();
+    // final rewardsCategories= _rewardsCategories?.data[0].categoryName ?? "";
+    // print(  "Rewards Categories: $rewardsCategories");
+
     switch (_tabController.index) {
       case 0:
         return MembershipTierCard(
-          tierName: t.t("silver"),
+          tierName:
+              _rewardsCategories?.data[_tabController.index].categoryName ?? "",
           points: points,
           completedMissions: 2,
           totalMissions: 8,
@@ -230,7 +244,8 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
         );
       case 1:
         return MembershipTierCard(
-          tierName: t.t("gold"),
+          tierName:
+              _rewardsCategories?.data[_tabController.index].categoryName ?? "",
           points: points,
           completedMissions: 4,
           totalMissions: 8,
@@ -238,7 +253,8 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
         );
       case 2:
         return MembershipTierCard(
-          tierName: t.t("platinum"),
+          tierName:
+              _rewardsCategories?.data[_tabController.index].categoryName ?? "",
           points: points,
           completedMissions: 6,
           totalMissions: 8,
@@ -277,8 +293,9 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final activeColor = _tabColors[_tabController.index];
-
-    return Scaffold(
+    
+    if(_rewardsCategories !=null && _rewardsCategories!.data.isNotEmpty){
+       return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         elevation: 0,
@@ -311,71 +328,109 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
 
               _tabController.animateTo(index);
             },
-            tabs: [
-              Tab(text: t.t("silver")),
-              Tab(text: t.t("gold")),
-              Tab(text: t.t("platinum")),
-            ],
+            tabs: List.generate(
+              _rewardsCategories!.data.length,
+              (i) => Tab(text: _rewardsCategories!.data[i].categoryName ?? ""),
+            ),
           ),
           Expanded(
             child: TabBarView(
               physics: const NeverScrollableScrollPhysics(),
               controller: _tabController,
-              children: [
-                _buildBenefitsList(
-                    t.t("silver_benefits"),
-                    [
-                      {
-                        "title": t.t("birthday_treat"),
-                        "desc": t.t("silver_birthday_desc")
-                      },
-                      {
-                        "title": t.t("earn_rate"),
-                        "desc": t.t("earn_rate_desc")
-                      },
-                      {"title": t.t("support"), "desc": t.t("support_desc")}
-                    ],
-                    _tabColors[0]),
-                _buildBenefitsList(
-                    t.t("gold_benefits"),
-                    [
-                      {
-                        "title": t.t("birthday_treat"),
-                        "desc": t.t("gold_birthday_desc")
-                      },
-                      {
-                        "title": t.t("bonus_challenges"),
-                        "desc": t.t("bonus_challenges_desc")
-                      },
-                      {
-                        "title": t.t("priority_support"),
-                        "desc": t.t("priority_support_desc")
-                      }
-                    ],
-                    _tabColors[1]),
-                _buildBenefitsList(
-                    t.t("platinum_benefits"),
-                    [
-                      {
-                        "title": t.t("birthday_treat"),
-                        "desc": t.t("platinum_birthday_desc")
-                      },
-                      {
-                        "title": t.t("double_earn_rate"),
-                        "desc": t.t("double_earn_rate_desc")
-                      },
-                      {
-                        "title": t.t("premium_support"),
-                        "desc": t.t("premium_support_desc")
-                      }
-                    ],
-                    _tabColors[2]),
-              ],
+              children: List.generate(
+                _rewardsCategories?.data.length ?? 0,
+                (index) {
+                  final category = _rewardsCategories!.data[index];
+                  final categoryName =
+                      category.categoryName?.toUpperCase() ?? "";
+
+                  return _buildBenefitsList(
+                    categoryName.toLowerCase(),
+                    category.rewards
+                            ?.map(
+                              (reward) => {
+                                "title": reward.rewardTitle ?? "",
+                                "desc": reward.rewardDescription ?? "",
+                              },
+                            )
+                            .toList() ??
+                        [],
+                    _tabColors[index % _tabColors.length],
+                  );
+                },
+              ),
+
+              //  [
+              //   _buildBenefitsList(
+              //       t.t("silver_benefits"),
+              //       [
+              //         {
+              //           "title": t.t("birthday_treat"),
+              //           "desc": t.t("silver_birthday_desc")
+              //         },
+              //         {
+              //           "title": t.t("earn_rate"),
+              //           "desc": t.t("earn_rate_desc")
+              //         },
+              //         {"title": t.t("support"), "desc": t.t("support_desc")}
+              //       ],
+              //       _tabColors[0]),
+              //   _buildBenefitsList(
+              //       t.t("gold_benefits"),
+              //       [
+              //         {
+              //           "title": t.t("birthday_treat"),
+              //           "desc": t.t("gold_birthday_desc")
+              //         },
+              //         {
+              //           "title": t.t("bonus_challenges"),
+              //           "desc": t.t("bonus_challenges_desc")
+              //         },
+              //         {
+              //           "title": t.t("priority_support"),
+              //           "desc": t.t("priority_support_desc")
+              //         }
+              //       ],
+              //       _tabColors[1]),
+              //   _buildBenefitsList(
+              //       t.t("platinum_benefits"),
+              //       [
+              //         {
+              //           "title": t.t("birthday_treat"),
+              //           "desc": t.t("platinum_birthday_desc")
+              //         },
+              //         {
+              //           "title": t.t("double_earn_rate"),
+              //           "desc": t.t("double_earn_rate_desc")
+              //         },
+              //         {
+              //           "title": t.t("premium_support"),
+              //           "desc": t.t("premium_support_desc")
+              //         }
+              //       ],
+              //       _tabColors[2]),
+              // ],
             ),
           ),
         ],
       ),
     );
+    } else {
+      return Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: const Color(0xFFF1EFEC),
+          iconTheme: const IconThemeData(color: Colors.black),
+          title: Text(
+            t.t("membership_level"),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          ),
+          centerTitle: true,
+        ),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+                                      
   }
 
   Widget _buildBenefitsList(
@@ -400,4 +455,3 @@ class _MembershipDetailsScreenState extends State<MembershipDetailsScreen>
     );
   }
 }
-

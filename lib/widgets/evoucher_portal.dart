@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 
@@ -71,7 +73,7 @@ class EVoucherPortalCard extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: _openEVoucherPortal,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6A0DAD),
+                    backgroundColor:Common.isThemeApplied ? AppColors.redPrimary :   const Color(0xFF6A0DAD),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10 * scale),
                     ),

@@ -1,13 +1,32 @@
 {
   "project_info": {
-    "project_number": "854914753858",
-    "project_id": "loyalty-a4eea",
-    "storage_bucket": "loyalty-a4eea.firebasestorage.app"
+    "project_number": "395968417094",
+    "project_id": "myrewardsrevamp",
+    "storage_bucket": "myrewardsrevamp.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:854914753858:android:32e3dcd0965cddac7294db",
+        "mobilesdk_app_id": "1:395968417094:android:269859f7a4a36a807ce947",
+        "android_client_info": {
+          "package_name": "com.example.firstflutterapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8ZqQ8uDE4UGscqVGi0IRwGXLHM9dRQYE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:395968417094:android:5c84c9f8ae18755a7ce947",
         "android_client_info": {
           "package_name": "com.example.loyaltyapp"
         }
@@ -15,7 +34,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBrPow6QQTvgGQ4YAcY5k9fsNGKSy-gAF0"
+          "current_key": "AIzaSyB8ZqQ8uDE4UGscqVGi0IRwGXLHM9dRQYE"
         }
       ],
       "services": {

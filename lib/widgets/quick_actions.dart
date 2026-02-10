@@ -1,6 +1,9 @@
+import 'package:loyaltyapp/screens/offers_screen.dart';
 import 'package:loyaltyapp/screens/profile_screens/store_locations.dart';
 import 'package:loyaltyapp/screens/profile_screens/transaction_page.dart';
 import 'package:flutter/material.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import '../screens/rewards_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -33,7 +36,7 @@ class HomeQuickActions extends StatelessWidget {
             child: Icon(
               icon,
               size: 28,
-              color: const Color.fromRGBO(122, 77, 255, 1),
+              color: Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF),
             ),
           ),
           const SizedBox(height: 8),
@@ -62,7 +65,7 @@ class HomeQuickActions extends StatelessWidget {
           label: t.t("home_offers"),
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => const RewardsScreen()),
+            MaterialPageRoute(builder: (_) => const OffersScreen()),
           ),
         ),
         _buildActionItem(

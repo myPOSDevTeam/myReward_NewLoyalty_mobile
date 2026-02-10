@@ -47,6 +47,8 @@
 //   }
 // }
 
+import 'package:dio/dio.dart';
+import 'package:loyaltyapp/models/image-models.dart';
 import 'package:loyaltyapp/models/user_models.dart';
 import 'package:loyaltyapp/services/api_service.dart';
 import 'package:loyaltyapp/services/common.dart';
@@ -189,6 +191,34 @@ class UserController {
       throw Exception(
         response.data?['message'] ?? "Failed to update user",
       );
+    }
+  }
+
+  Future<ImageUploadResponse?> uploadProfilePicture(
+      {String? imagePath, String? customerCode}) async {
+    var image = await MultipartFile.fromFile(imagePath ?? "");
+
+    final res = await ApiService.call(
+      "Image/upload-image",
+      ApiMethod.POST,
+      formData: FormData.fromMap({
+        "customerCode": customerCode,
+        "file": image,
+      }),
+      authorized: true,
+      successCode: 200,
+      errorToast: true,
+    );
+
+    if (res == null) {
+      throw Exception("No response from server");
+    }
+
+    if (res.statusCode == 200 && res.data['success'] == true) {
+      return ImageUploadResponse.fromJson(res.data);
+    } else {
+      throw Exception(
+          res.data['message'] ?? "Failed to upload profile picture");
     }
   }
 }

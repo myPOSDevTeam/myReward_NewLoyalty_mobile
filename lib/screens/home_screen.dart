@@ -14,6 +14,7 @@ import '../widgets/base_screen.dart';
 import '../widgets/membership_banner.dart';
 import 'package:loyaltyapp/widgets/ad_carousel.dart';
 import 'package:loyaltyapp/widgets/quick_actions.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -64,29 +65,46 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-Future<void> _registerDevice(String token) async {
-  try {
-    final deviceModel = DeviceRegisterModel(
-      fcmToken: token,
-      deviceType: Platform.isAndroid ? "Android" : "iOS",
-      deviceModel:
-          "${Platform.operatingSystem} ${Platform.operatingSystemVersion}",
-      appVersion: "1.0.0",
+  Future<void> _registerDevice(String token) async {
+    try {
+      final deviceModel = DeviceRegisterModel(
+        fcmToken: token,
+        deviceType: Platform.isAndroid ? "Android" : "iOS",
+        deviceModel:
+            "${Platform.operatingSystem} ${Platform.operatingSystemVersion}",
+        appVersion: "1.0.0",
+      );
+
+      DeviceRegisterResult result =
+          await DeviceController.registerDevice(deviceModel);
+
+      if (result.success == true) {
+        print(result.message); // FCM Token updated successfully.
+      } else {
+        print("Device registration failed: ${result.message}");
+      }
+    } catch (e) {
+      print("Failed to register device: $e");
+    }
+  }
+
+  Future<void> openWhatsApp({
+    required String phoneNumber,
+    required String message,
+  }) async {
+    final encodedMessage = Uri.encodeComponent(message);
+
+    final Uri whatsappUri = Uri.parse(
+      "https://wa.me/$phoneNumber?text=$encodedMessage",
     );
 
-    DeviceRegisterResult result =
-        await DeviceController.registerDevice(deviceModel);
-
-    if (result.success == true) {
-      print(result.message); // FCM Token updated successfully.
-    } else {
-      print("Device registration failed: ${result.message}");
+    if (!await launchUrl(
+      whatsappUri,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw 'Could not open WhatsApp';
     }
-  } catch (e) {
-    print("Failed to register device: $e");
   }
-}
-
 
   // _register() {
   //   final data = {
@@ -177,12 +195,16 @@ Future<void> _registerDevice(String token) async {
             right: 16,
             bottom: 1,
             child: AnimatedChatBubble(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const InlineExpandableChat()),
-                );
+              onTap: () async {
+                await openWhatsApp(
+                    phoneNumber: '94772066072',
+                    message: 'Hello, I need assistance.');
+
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //       builder: (context) => const InlineExpandableChat()),
+                // );
               },
             ),
           ),

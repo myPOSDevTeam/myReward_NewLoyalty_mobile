@@ -12,8 +12,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       title: Image.asset(
         'assets/logo.png',
-        width: 100,
-        height: 100,
+        width: 50,
+        height: 50,
       ),
       actions: [
         IconButton(

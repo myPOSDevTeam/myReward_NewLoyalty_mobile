@@ -1,5 +1,7 @@
 import 'package:loyaltyapp/screens/profile_screens/myqr_page.dart';
 import 'package:flutter/material.dart';
+import 'package:loyaltyapp/services/common.dart';
+import 'package:loyaltyapp/theme_manjari/appColors.dart';
 import '../../l10n/app_localizations.dart';
 
 const kPurple = Color(0xFF7A4DFF);
@@ -57,7 +59,7 @@ class CustomBottomNav extends StatelessWidget {
           Icon(
             icon,
             color:
-                isActive ? const Color.fromRGBO(122, 77, 255, 1) : Colors.grey,
+                isActive ? Common.isThemeApplied ? AppColors.redPrimary : const Color(0xFF7A4DFF) : Colors.grey,
           ),
           Text(
             label,

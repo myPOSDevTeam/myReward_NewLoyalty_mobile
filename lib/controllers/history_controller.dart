@@ -33,7 +33,7 @@ class HistoryController {
   }) async {
     try {
       final response = await ApiService.call(
-        "Transaction/loyaltyPointsHistory",
+        "Transaction/loyaltyPointsHistory?pageNumber=$pageNumber&pageSize=$pageSize",
         ApiMethod.GET,
         authorized: true, // set to false if endpoint is public
         successCode: 200,
@@ -42,10 +42,10 @@ class HistoryController {
         // since ApiService.call() doesn't support params directly
         // (you can modify ApiService if needed)
         // For now we append params manually:
-        data: {
-          "pageNumber": pageNumber,
-          "pageSize": pageSize,
-        },
+        // data: {
+        //   "pageNumber": pageNumber,
+        //   "pageSize": pageSize,
+        // },
       );
 
       if (response == null) {

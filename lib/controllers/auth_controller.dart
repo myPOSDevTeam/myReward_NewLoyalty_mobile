@@ -49,7 +49,7 @@ class AuthController {
       };
     }
 
-    final data = response.data;
+    final data = response. data;
 
     return {
       "success": data?['success'] == true,

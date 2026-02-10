@@ -24,7 +24,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    _loadProfileData();
+    // _loadProfileData();
   }
 
   // Future<void> _loadProfileData() async {
@@ -223,16 +223,16 @@ class _ProfilePageState extends State<ProfilePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: DailyCheckInCard(
-                currentDay: currentDay,
-                totalPoints: totalPoints,
-                dailyPoints: dailyPoints,
-                onDayTap: _handleDayTap,
-                isLoading: isLoading,
-              ),
-            ),
+            // Padding(
+            //   padding: const EdgeInsets.all(16.0),
+            //   child: DailyCheckInCard(
+            //     currentDay: currentDay,
+            //     totalPoints: totalPoints,
+            //     dailyPoints: dailyPoints,
+            //     onDayTap: _handleDayTap,
+            //     isLoading: isLoading,
+            //   ),
+            // ),
             Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8),

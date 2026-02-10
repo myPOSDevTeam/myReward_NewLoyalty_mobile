@@ -88,8 +88,6 @@
 //   }
 // }
 
-
-
 // import 'package:flutter/material.dart';
 // import 'package:firebase_core/firebase_core.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
@@ -193,16 +191,13 @@
 //   }
 // }
 
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:loyaltyapp/app_theme.dart';
+import 'package:loyaltyapp/theme_manjari/appTheme.dart';
 import 'firebase_options.dart';
-
 
 // Screens
 import 'screens/home_screen.dart';
@@ -273,23 +268,20 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: AppTheme2.lightTheme,
       debugShowCheckedModeBanner: false,
-
       locale: _locale,
-
       supportedLocales: const [
         Locale('en'),
         Locale('si'),
         Locale('ta'),
       ],
-
-      localizationsDelegates:  const [
+      localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-
       initialRoute: '/splash',
       routes: {
         '/splash': (context) => SplashScreen(),
@@ -299,7 +291,6 @@ class _MyAppState extends State<MyApp> {
         '/rewards': (context) => const RewardsScreen(),
         '/profile': (context) => const ProfilePage(),
         '/notifications': (context) => const NotificationsPage(),
-
         '/account': (context) => const AccountPage(),
         '/transactions': (context) => const TransactionPage(),
         '/stores': (context) => const StoreLocationsPage(),
